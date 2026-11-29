@@ -308,3 +308,9 @@ cargo test --locked --workspace   # unit + contract + adversarial security + run
 npm test                          # Node E2E over the npx launcher
 npm run verify:features           # feature matrix (used by CI)
 ```
+
+## License
+
+Dual-licensed under MIT or Apache-2.0, at your option. See `LICENSE-MIT` and `LICENSE-APACHE`.
+Reference projects studied during design (DBHub, Postgres MCP Pro, Google MCP Toolbox, Bytebase) are documented in
+`research/licenses/license-inventory.md`; DB-MCP is a clean-room Rust implementation.
