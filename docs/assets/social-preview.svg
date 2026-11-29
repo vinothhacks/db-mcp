@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">db-mcp social preview</title>
+  <desc id="desc">Trace schemas and run bounded SQL with policy checks and audit records.</desc>
+  <defs>
+    <linearGradient id="base" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#101426"/><stop offset="1" stop-color="#221d3d"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#6550a3" stop-opacity=".68"/><stop offset="1" stop-color="#6550a3" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.45" fill="#a8aafa" opacity=".25"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1280" height="640" rx="0"/></clipPath>
+    <marker id="lav" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0l10 5-10 5z" fill="#b1b7ff"/></marker><marker id="mint" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0l10 5-10 5z" fill="#8deac4"/></marker><marker id="coral" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0l10 5-10 5z" fill="#ffb38a"/></marker>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect x="0" y="0" width="1280" height="640" rx="0" fill="url(#base)" stroke="#44496d" stroke-width="2"/>
+    <ellipse cx="985.6" cy="307.2" rx="588.8" ry="480.0" fill="url(#glow)"/>
+    <path d="M65 596H1215" fill="none" stroke="#565c82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M65 596H198" fill="none" stroke="#ffb38a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="74" y="79" width="63" height="63" rx="16" fill="#1a1e36" stroke="#616996" stroke-width="2"/>
+    <g transform="translate(77 92) scale(.142)">
+    <path d="M32 70v105c0 18 81 18 81 0V70M32 119c0 18 81 18 81 0" fill="#252440" stroke="#b1b7ff" stroke-width="6"/>
+    <ellipse cx="72.5" cy="70" rx="40.5" ry="18" fill="#252440" stroke="#b1b7ff" stroke-width="6"/>
+    <path d="M113 124H155m80 0h42V68h35m-35 56v55h35" fill="none" stroke="#b1b7ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="155" y="78" width="81" height="92" rx="13" fill="#332940" stroke="#ffb38a" stroke-width="5"/>
+    <path d="M176 103h38m-38 21h31m-31 21h22" fill="none" stroke="#ffb38a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="309" y="44" width="58" height="50" rx="10" fill="#1d3a36" stroke="#8deac4" stroke-width="5"/>
+    <path d="M322 68l9 9 19-19" fill="none" stroke="#8deac4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="309" y="154" width="58" height="50" rx="10" fill="#252440" stroke="#b1b7ff" stroke-width="5"/>
+    <path d="M322 172h29m-29 14h22" fill="none" stroke="#b1b7ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="157" y="120" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="29" font-weight="750" fill="#b1b7ff" text-anchor="start">THIRAN AI ACADEMY</text>
+    <text x="74" y="326" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="67" font-weight="600" fill="#f5f5fa" text-anchor="start" data-max-width="670">db-mcp</text>
+    <text x="77" y="395" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="38" font-weight="500" fill="#c8d0e8" text-anchor="start" data-max-width="665">Trace schemas and run bounded SQL</text>
+    <text x="77" y="446" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="38" font-weight="500" fill="#c8d0e8" text-anchor="start" data-max-width="665">with policy checks and audit records.</text>
+    <g transform="translate(773 147) scale(1.0)">
+    <rect x="0" y="0" width="440" height="325" rx="28" fill="#171930" stroke="#595d8a" stroke-width="2"/>
+    <rect x="1" y="1" width="438" height="323" rx="28" fill="url(#dots)" stroke="none" stroke-width="2"/>
+    <path d="M26 49H414M26 275H414" fill="none" stroke="#454b70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="31" cy="25" r="5" fill="#ffb38a" stroke="#ffb38a" stroke-width="0"/>
+    <circle cx="51" cy="25" r="5" fill="#b1b7ff" stroke="#b1b7ff" stroke-width="0"/>
+    <circle cx="71" cy="25" r="5" fill="#8deac4" stroke="#8deac4" stroke-width="0"/>
+    <g transform="translate(20 50) scale(1 .86)">
+    <path d="M32 70v105c0 18 81 18 81 0V70M32 119c0 18 81 18 81 0" fill="#252440" stroke="#b1b7ff" stroke-width="6"/>
+    <ellipse cx="72.5" cy="70" rx="40.5" ry="18" fill="#252440" stroke="#b1b7ff" stroke-width="6"/>
+    <path d="M113 124H155m80 0h42V68h35m-35 56v55h35" fill="none" stroke="#b1b7ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="155" y="78" width="81" height="92" rx="13" fill="#332940" stroke="#ffb38a" stroke-width="5"/>
+    <path d="M176 103h38m-38 21h31m-31 21h22" fill="none" stroke="#ffb38a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="309" y="44" width="58" height="50" rx="10" fill="#1d3a36" stroke="#8deac4" stroke-width="5"/>
+    <path d="M322 68l9 9 19-19" fill="none" stroke="#8deac4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="309" y="154" width="58" height="50" rx="10" fill="#252440" stroke="#b1b7ff" stroke-width="5"/>
+    <path d="M322 172h29m-29 14h22" fill="none" stroke="#b1b7ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="76" y="305" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="650" fill="#b1b7ff" text-anchor="middle" data-max-width="135">Schema</text>
+    <text x="220" y="305" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="650" fill="#ffb38a" text-anchor="middle" data-max-width="135">Policy</text>
+    <text x="364" y="305" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="650" fill="#8deac4" text-anchor="middle" data-max-width="135">Rows + audit</text>
+    </g>
+  </g>
+</svg>

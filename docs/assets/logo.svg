@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">db-mcp logo</title>
+  <desc id="desc">Schema · Policy · Rows + audit</desc>
+  <defs>
+    <linearGradient id="base" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#101426"/><stop offset="1" stop-color="#221d3d"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#6550a3" stop-opacity=".68"/><stop offset="1" stop-color="#6550a3" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.45" fill="#a8aafa" opacity=".25"/>
+    </pattern>
+    <clipPath id="frame"><rect width="512" height="512" rx="115"/></clipPath>
+    <marker id="lav" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0l10 5-10 5z" fill="#b1b7ff"/></marker><marker id="mint" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0l10 5-10 5z" fill="#8deac4"/></marker><marker id="coral" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0l10 5-10 5z" fill="#ffb38a"/></marker>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect x="0" y="0" width="512" height="512" rx="115" fill="url(#base)" stroke="#44496d" stroke-width="2"/>
+    <ellipse cx="394.2" cy="245.8" rx="235.5" ry="384.0" fill="url(#glow)"/>
+    <rect x="13" y="13" width="486" height="486" rx="113" fill="url(#dots)" stroke="#555c8a" stroke-width="3"/>
+    <g transform="translate(12 104) scale(1.22)">
+    <path d="M32 70v105c0 18 81 18 81 0V70M32 119c0 18 81 18 81 0" fill="#252440" stroke="#b1b7ff" stroke-width="6"/>
+    <ellipse cx="72.5" cy="70" rx="40.5" ry="18" fill="#252440" stroke="#b1b7ff" stroke-width="6"/>
+    <path d="M113 124H155m80 0h42V68h35m-35 56v55h35" fill="none" stroke="#b1b7ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="155" y="78" width="81" height="92" rx="13" fill="#332940" stroke="#ffb38a" stroke-width="5"/>
+    <path d="M176 103h38m-38 21h31m-31 21h22" fill="none" stroke="#ffb38a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="309" y="44" width="58" height="50" rx="10" fill="#1d3a36" stroke="#8deac4" stroke-width="5"/>
+    <path d="M322 68l9 9 19-19" fill="none" stroke="#8deac4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="309" y="154" width="58" height="50" rx="10" fill="#252440" stroke="#b1b7ff" stroke-width="5"/>
+    <path d="M322 172h29m-29 14h22" fill="none" stroke="#b1b7ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>
