@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">db-mcp · Run a read-only SQLite check</title>
+  <desc id="desc">Configure in-memory SQLite read-only. Initialize MCP, send execute_query with SELECT 1 AS ready, and inspect structuredContent for status ok and rows [[1]].</desc>
+  <defs>
+    <linearGradient id="base" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#101426"/><stop offset="1" stop-color="#221d3d"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#6550a3" stop-opacity=".68"/><stop offset="1" stop-color="#6550a3" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.45" fill="#a8aafa" opacity=".25"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1600" height="900" rx="28"/></clipPath>
+    <marker id="lav" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0l10 5-10 5z" fill="#b1b7ff"/></marker><marker id="mint" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0l10 5-10 5z" fill="#8deac4"/></marker><marker id="coral" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0l10 5-10 5z" fill="#ffb38a"/></marker>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect x="0" y="0" width="1600" height="900" rx="28" fill="url(#base)" stroke="#44496d" stroke-width="2"/>
+    <ellipse cx="1232.0" cy="432.0" rx="736.0" ry="675.0" fill="url(#glow)"/>
+    <rect x="32" y="163" width="1536" height="670" rx="20" fill="url(#dots)" stroke="none" stroke-width="2"/>
+    <text x="68" y="70" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="35" font-weight="700" fill="#b1b7ff" text-anchor="start">db-mcp</text>
+    <text x="68" y="141" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="60" font-weight="600" fill="#f5f5fa" text-anchor="start" data-max-width="1450">Run a read-only SQLite check</text>
+    <rect x="66" y="190" width="378" height="158" rx="21" fill="#1b2038" stroke="#5b6389" stroke-width="2"/>
+    <path d="M89 193h64" fill="none" stroke="#b1b7ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="88" y="246" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="43" font-weight="720" fill="#f5f5fa" text-anchor="start" data-max-width="334">SQLite fixture</text>
+    <text x="88" y="291" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#b1b7ff" text-anchor="start" data-max-width="334">In-memory</text>
+    <text x="88" y="328" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#c8d0e8" text-anchor="start" data-max-width="334">ReadOnly mode</text>
+    <rect x="611" y="190" width="378" height="158" rx="21" fill="#1b2038" stroke="#5b6389" stroke-width="2"/>
+    <path d="M634 193h64" fill="none" stroke="#b1b7ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="633" y="246" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="43" font-weight="720" fill="#f5f5fa" text-anchor="start" data-max-width="334">MCP initialize</text>
+    <text x="633" y="291" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#b1b7ff" text-anchor="start" data-max-width="334">stdio transport</text>
+    <text x="633" y="328" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#c8d0e8" text-anchor="start" data-max-width="334">Notify initialized</text>
+    <rect x="1156" y="190" width="378" height="158" rx="21" fill="#1b2038" stroke="#5b6389" stroke-width="2"/>
+    <path d="M1179 193h64" fill="none" stroke="#ffb38a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1178" y="246" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="43" font-weight="720" fill="#f5f5fa" text-anchor="start" data-max-width="334">execute_query</text>
+    <text x="1178" y="291" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#ffb38a" text-anchor="start" data-max-width="334">SELECT 1</text>
+    <text x="1178" y="328" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#c8d0e8" text-anchor="start" data-max-width="334">AS ready</text>
+    <rect x="1156" y="410" width="378" height="158" rx="21" fill="#1b2038" stroke="#5b6389" stroke-width="2"/>
+    <path d="M1179 413h64" fill="none" stroke="#ffb38a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1178" y="466" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="43" font-weight="720" fill="#f5f5fa" text-anchor="start" data-max-width="334">SQL and policy</text>
+    <text x="1178" y="511" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#ffb38a" text-anchor="start" data-max-width="334">Read-only check</text>
+    <text x="1178" y="548" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#c8d0e8" text-anchor="start" data-max-width="334">Bounded execution</text>
+    <rect x="611" y="410" width="378" height="158" rx="21" fill="#1b2038" stroke="#5b6389" stroke-width="2"/>
+    <path d="M634 413h64" fill="none" stroke="#8deac4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="633" y="466" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="43" font-weight="720" fill="#f5f5fa" text-anchor="start" data-max-width="334">SQLite live</text>
+    <text x="633" y="511" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#8deac4" text-anchor="start" data-max-width="334">Fixture adapter</text>
+    <text x="633" y="548" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#c8d0e8" text-anchor="start" data-max-width="334">Execute SELECT</text>
+    <rect x="66" y="410" width="378" height="158" rx="21" fill="#1b2038" stroke="#5b6389" stroke-width="2"/>
+    <path d="M89 413h64" fill="none" stroke="#8deac4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="88" y="466" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="43" font-weight="720" fill="#f5f5fa" text-anchor="start" data-max-width="334">Result</text>
+    <text x="88" y="511" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#8deac4" text-anchor="start" data-max-width="334">status: ok</text>
+    <text x="88" y="548" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#c8d0e8" text-anchor="start" data-max-width="334">rows: [[1]]</text>
+    <rect x="1156" y="630" width="378" height="158" rx="21" fill="#1b2038" stroke="#5b6389" stroke-width="2"/>
+    <path d="M1179 633h64" fill="none" stroke="#b1b7ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1178" y="686" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="43" font-weight="720" fill="#f5f5fa" text-anchor="start" data-max-width="334">Audit path</text>
+    <text x="1178" y="731" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#b1b7ff" text-anchor="start" data-max-width="334">Query outcome</text>
+    <text x="1178" y="768" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#c8d0e8" text-anchor="start" data-max-width="334">Separate from rows</text>
+    <path d="M451 281H603" fill="none" stroke="#b1b7ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#lav)"/>
+    <text x="527.0" y="263" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="33" font-weight="660" fill="#b1b7ff" text-anchor="middle" data-max-width="164">serve</text>
+    <path d="M996 281H1148" fill="none" stroke="#b1b7ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#lav)"/>
+    <text x="1072.0" y="263" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="33" font-weight="660" fill="#b1b7ff" text-anchor="middle" data-max-width="164">call</text>
+    <path d="M1231 354V402" fill="none" stroke="#ffb38a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#coral)"/>
+    <text x="1255" y="387.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="33" font-weight="660" fill="#ffb38a" text-anchor="start" data-max-width="320">validate statement</text>
+    <path d="M1149 501H997" fill="none" stroke="#8deac4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mint)"/>
+    <text x="1073.0" y="483" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="33" font-weight="660" fill="#8deac4" text-anchor="middle" data-max-width="164">allows</text>
+    <path d="M604 501H452" fill="none" stroke="#8deac4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mint)"/>
+    <text x="528.0" y="483" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="33" font-weight="660" fill="#8deac4" text-anchor="middle" data-max-width="164">returns</text>
+    <path d="M1231 574V622" fill="none" stroke="#b1b7ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#lav)"/>
+    <text x="1255" y="607.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="33" font-weight="660" fill="#b1b7ff" text-anchor="start" data-max-width="320">record outcome</text>
+    <path d="M68 825h36" fill="none" stroke="#8deac4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="125" y="836" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="37" font-weight="650" fill="#c8d0e8" text-anchor="start" data-max-width="1387">Inspect structuredContent from the disposable in-memory connection.</text>
+  </g>
+</svg>

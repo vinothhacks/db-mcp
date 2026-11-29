@@ -1,8 +1,22 @@
-# DB-MCP
+# db-mcp
 
-Self-hosted **database MCP server written in Rust** for coding agents (Claude Code, Cursor, Windsurf, Claude Desktop, VS Code, any MCP client).
+![A database schema passes through SQL checks, producing bounded rows and an audit record.](docs/assets/banner.png)
 
-It combines, in one binary:
+[![CI on main](https://github.com/vinothhacks/db-mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vinothhacks/db-mcp/actions/workflows/ci.yml)
+[![License MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE-MIT)
+[![GitHub Release v0.3.0](https://img.shields.io/badge/GitHub%20Release-v0.3.0-5369b1.svg)](https://github.com/vinothhacks/db-mcp/releases/tag/v0.3.0)
+
+db-mcp is a self-hosted Rust MCP server for schema, lineage, ontology, and bounded database queries. It serves local agents over stdio and supports Streamable HTTP for self-hosted clients.
+
+## Problem
+
+An agent investigating a database needs to know how objects depend on each other and which queries are allowed. An unrestricted connection can expose sensitive columns or change shared state.
+
+## Solution
+
+Expose catalog and lineage tools alongside bounded SQL. Policy and the SQL validator govern execution, the adapter labels live or simulated results, and structured audit records track outcomes.
+
+## Key features
 
 | Capability | What the agent gets |
 |---|---|
@@ -16,24 +30,30 @@ It combines, in one binary:
 | Governed ontology (v0.2) | `ontology_status`, `discover_ontology`, `search_terms`, `describe_term`, `trace_semantic_relationships`, `propose_semantic_definition`, `plan_semantic_query`, `ask_semantic_question`: certified business terms, metrics and relationships, and natural-language questions compiled into validated SQL only from human-certified definitions |
 | Audit | Structured JSONL + SQLite audit trail for every tool call, denial and admin action, with literal-free SQL fingerprints and secret redaction |
 
-Engines:
-- **SQLite**: native.
-- **MySQL 8**: live server over plain TCP (`mysql_async`). A read-only login (`GRANT SELECT, SHOW VIEW`) is enough; every session runs `READ ONLY`.
-- **Microsoft SQL Server** (2016+ for Query Store, version detected at connect): live server over TDS with TLS and certificate validation by default, named instances, and SQL logins. A `db_datareader` login is enough. Queries run inside `BEGIN TRAN ... ROLLBACK`.
-- **PostgreSQL**: deterministic embedded simulation (no wire-protocol client yet). MySQL can also be simulated with `backend = "simulated"`, which the bundled example config uses. Simulated responses always carry a warning, so an agent never mistakes them for production data. See `research/findings/capability-matrix.md`.
+## Architecture
 
-A live connection that cannot be reached fails with `CONNECTION_UNAVAILABLE`. It never falls back to the simulation.
-Check a connection before you point an agent at it: `db-mcp-server check-connection --config db-mcp.toml --connection <id>`
-prints server version, permissions, `SELECT 1`, object count and a warning if the account can write. Setup, DSN format and
-grants per feature: [docs/CLIENT-SETUP.md](docs/CLIENT-SETUP.md) ("Connect to MySQL", "Connect to SQL Server").
+[![The schema catalog exposes lineage to MCP tools. SQL and policy checks gate the executor before live or simulated routing, with a separate audit record.](docs/assets/architecture.png)](docs/assets/architecture.svg)
 
-Transports: **stdio** (local agents) and **Streamable HTTP** JSON-RPC (`POST /mcp`, Bearer auth, `/health`, `/metrics`, `/admin/approve`, `/admin/ontology/review`, `/admin/ontology/publish`).
+MCP and HTTP requests reach registered tools. The catalog serves object and lineage queries; the executor enforces row, byte and time limits around adapter calls. Ontology and governed changes have separate approval paths.
 
----
+[Architecture and Mermaid diagram](docs/architecture.md)
 
-## Quick start
+## Workflow
 
-### Option A: GitHub release archive
+[![Initialize MCP against read-only in-memory SQLite, call execute_query with SELECT 1 AS ready, and inspect status ok and rows [[1]].](docs/assets/workflow.png)](docs/assets/workflow.svg)
+
+1. Define a connection and its operating mode.
+2. Initialize the MCP session and identify the connection.
+3. Call a schema or query tool. SQL requests pass through the relevant policy and execution limits.
+4. Inspect the structured result and use the audit trail when reviewing the action.
+
+[Worked example](docs/examples.md)
+
+## Installation
+
+### Install and verify the binary
+
+#### Option A: GitHub release archive
 
 Download the archive for your platform and its matching `.sha256` file from the same
 [GitHub release](https://github.com/vinothhacks/db-mcp/releases). Compare the archive digest
@@ -41,14 +61,14 @@ using `sha256sum`, `shasum -a 256`, or PowerShell’s `Get-FileHash -Algorithm S
 before extracting. Use the bundled example configuration to confirm local configuration parsing.
 For the Academy first-use check, follow the [Windows x64 SQLite guide](docs/ACADEMY-FIRST-USE.md).
 
-### Option B: cargo
+#### Option B: cargo
 
 ```bash
 cargo install --git https://github.com/vinothhacks/db-mcp --locked db-mcp-server
 db-mcp-server serve --transport stdio --config ./db-mcp.toml
 ```
 
-### Verify your install
+#### Verify your install
 
 ```bash
 db-mcp-server --version
@@ -58,7 +78,7 @@ db-mcp-server verify-config --config ./db-mcp.example.toml
 If `db-mcp-server --help` lists `selftest`, run `db-mcp-server selftest` for an in-memory SQLite check.
 Run `npm test` from a source checkout for the broader end-to-end checks.
 
-### Option C: Docker (self-hosted HTTP)
+#### Option C: Docker (self-hosted HTTP)
 
 ```bash
 export DB_MCP_AUTH_TOKEN="$(openssl rand -hex 32)"
@@ -67,7 +87,7 @@ docker compose up --build            # db-mcp on 127.0.0.1:8080 with the bundled
 curl -s http://127.0.0.1:8080/health
 ```
 
-### Option D: from source
+#### Option D: from source
 
 ```bash
 git clone https://github.com/vinothhacks/db-mcp && cd db-mcp
@@ -76,9 +96,7 @@ npm test                             # stdio + HTTP + CLI approval end-to-end
 npm run verify:features              # exercises all 24 tools and prints a feature matrix
 ```
 
----
-
-## Connect your coding agent
+### Connect your coding agent
 
 The server speaks MCP over stdio. Point your client at the installed binary and a config file.
 
@@ -106,9 +124,7 @@ server (not `mcpServers`). See the [VS Code recipe](docs/CLIENT-SETUP.md#vs-code
 
 More client recipes, HTTP mode and the admin approval flow: [docs/CLIENT-SETUP.md](docs/CLIENT-SETUP.md).
 
----
-
-## Configuration
+### Configuration
 
 `config/db-mcp.example.toml` is a complete, validated example. The important parts:
 
@@ -159,7 +175,7 @@ required = true
 Validate any config with `db-mcp verify-config --config <file>`. Secrets are never echoed: DSNs resolve through
 `env:` / `file:` references and are redacted in logs, errors and audit records.
 
-### Operating modes
+#### Operating modes
 
 | Mode | Reads | Writes / DDL | Notes |
 |---|---|---|---|
@@ -167,7 +183,7 @@ Validate any config with `db-mcp verify-config --config <file>`. Secrets are nev
 | `ReadOnly` | yes | denied (`MUTATION_NOT_ALLOWED_IN_READ_ONLY`) | mutating CTEs and privileged functions blocked |
 | `GovernedProduction` | yes | only via approved `chg_*` proposals | self-approval, replay, hash tampering and schema drift are rejected |
 
-### Governed change flow
+#### Governed change flow
 
 ```text
 agent: propose_change  ->  chg_123 (PENDING, approval_hash)
@@ -181,9 +197,42 @@ ReadOnly connections, privileged and administrative statements) and refuses plai
 Approvals are signed with an HMAC key (`changes.approval_key` or `DB_MCP_APPROVAL_KEY`, same key for the server
 and `db-mcp approve`); without a key, GovernedProduction connections refuse `apply_change` (`APPROVAL_KEY_REQUIRED`).
 
----
+## Usage example
 
-## Governed ontology (semantic layer)
+Use a disposable `ReadOnly` SQLite connection with `sqlite://:memory:`. After MCP initialization, call `execute_query` with `SELECT 1 AS ready`. The verified result contains `structuredContent.status: ok` and `rows: [[1]]`.
+
+[Copyable Windows instructions and config](docs/ACADEMY-FIRST-USE.md).
+
+## Results
+
+The published `v0.3.0` Windows x64 ZIP passed archive checksum, config verification, and the native SQLite stdio check. Current source verification also covers live disposable MySQL and SQL Server adapters and ontology behavior. [First-use evidence](docs/ACADEMY-FIRST-USE.md) · [Feature verification](docs/FEATURE-VERIFICATION.md)
+
+## Limitations
+
+Engines:
+
+- **SQLite**: native.
+- **MySQL 8**: live server over plain TCP (`mysql_async`). A read-only login (`GRANT SELECT, SHOW VIEW`) is enough; every session runs `READ ONLY`.
+- **Microsoft SQL Server** (2016+ for Query Store, version detected at connect): live server over TDS with TLS and certificate validation by default, named instances, and SQL logins. A `db_datareader` login is enough. Queries run inside `BEGIN TRAN ... ROLLBACK`.
+- **PostgreSQL**: deterministic embedded simulation (no wire-protocol client yet). MySQL can also be simulated with `backend = "simulated"`, which the bundled example config uses. Simulated responses always carry a warning, so an agent never mistakes them for production data. See the [capability matrix](research/findings/capability-matrix.md).
+
+A live connection that cannot be reached fails with `CONNECTION_UNAVAILABLE`. It never falls back to the simulation.
+Check a connection before you point an agent at it: `db-mcp-server check-connection --config db-mcp.toml --connection <id>`
+prints server version, permissions, `SELECT 1`, object count and a warning if the account can write. Setup, DSN format and
+grants per feature: [docs/CLIENT-SETUP.md](docs/CLIENT-SETUP.md) ("Connect to MySQL", "Connect to SQL Server").
+
+Published Linux and macOS first use and exact-release MySQL and SQL Server checks are pending. The published `v0.3.0` binary predates `selftest`. Use an approved read-only login and environment-backed secrets for shared databases.
+
+## Documentation
+
+- [Architecture and Mermaid](docs/architecture.md)
+- [SQLite worked example](docs/examples.md)
+- [Client setup](docs/CLIENT-SETUP.md)
+- [Ontology](docs/ontology/)
+- [MIT license](LICENSE-MIT)
+- [Apache-2.0 license](LICENSE-APACHE)
+
+### Governed ontology (semantic layer)
 
 The ontology turns schema objects into **certified** business definitions and answers questions only
 from them. It never lets a model write free-form SQL.
@@ -217,9 +266,7 @@ db-mcp ontology eval    --connection local-sqlite --cases research/ontology/gold
 Design, security model and contracts: [docs/ontology/architecture.md](docs/ontology/architecture.md),
 [docs/ontology/security.md](docs/ontology/security.md), [docs/ontology/contract.md](docs/ontology/contract.md).
 
----
-
-## Tool reference
+### Tool reference
 
 - Explore: `list_connections`, `search_objects`, `describe_object`, `trace_table_dependencies`, `get_procedure_call_graph`
 - Query: `execute_query`, `explain_query`, `run_named_tool`
@@ -240,9 +287,7 @@ node scripts/mcp-call.js --config config/db-mcp.example.toml trace_table_depende
 node scripts/mcp-call.js --raw tools/list
 ```
 
----
-
-## Repository layout
+### Repository layout
 
 ```text
 crates/            16 Rust crates (core, secrets, sql, catalog, policy, audit, executor, tools,
@@ -256,16 +301,10 @@ research/          contracts, capability matrix, provenance, license inventory
 tests/             contract, integration and adversarial-security suite indexes (run by cargo)
 ```
 
-## Development
+### Development
 
 ```bash
 cargo test --locked --workspace   # unit + contract + adversarial security + runtime integration
 npm test                          # Node E2E over the npx launcher
 npm run verify:features           # feature matrix (used by CI)
 ```
-
-## License
-
-Dual-licensed under MIT or Apache-2.0, at your option. See `LICENSE-MIT` and `LICENSE-APACHE`.
-Reference projects studied during design (DBHub, Postgres MCP Pro, Google MCP Toolbox, Bytebase) are documented in
-`research/licenses/license-inventory.md`; DB-MCP is a clean-room Rust implementation.

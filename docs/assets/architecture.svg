@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">db-mcp · Schema lineage and bounded SQL</title>
+  <desc id="desc">MCP tools expose schema lineage from a catalog. Policy and SQL validation govern the executor, which routes calls to live adapters or explicitly simulated engines and emits audit records.</desc>
+  <defs>
+    <linearGradient id="base" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#101426"/><stop offset="1" stop-color="#221d3d"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#6550a3" stop-opacity=".68"/><stop offset="1" stop-color="#6550a3" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.45" fill="#a8aafa" opacity=".25"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1600" height="1000" rx="28"/></clipPath>
+    <marker id="lav" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0l10 5-10 5z" fill="#b1b7ff"/></marker><marker id="mint" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0l10 5-10 5z" fill="#8deac4"/></marker><marker id="coral" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0l10 5-10 5z" fill="#ffb38a"/></marker>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect x="0" y="0" width="1600" height="1000" rx="28" fill="url(#base)" stroke="#44496d" stroke-width="2"/>
+    <ellipse cx="1232.0" cy="480.0" rx="736.0" ry="750.0" fill="url(#glow)"/>
+    <rect x="32" y="176" width="1536" height="770" rx="20" fill="url(#dots)" stroke="none" stroke-width="2"/>
+    <text x="68" y="70" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="35" font-weight="700" fill="#b1b7ff" text-anchor="start">db-mcp</text>
+    <text x="68" y="141" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="60" font-weight="600" fill="#f5f5fa" text-anchor="start" data-max-width="1450">Schema lineage and bounded SQL</text>
+    <rect x="66" y="206" width="378" height="158" rx="21" fill="#1b2038" stroke="#5b6389" stroke-width="2"/>
+    <path d="M89 209h64" fill="none" stroke="#b1b7ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="88" y="262" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="43" font-weight="720" fill="#f5f5fa" text-anchor="start" data-max-width="334">Schema catalog</text>
+    <text x="88" y="307" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#b1b7ff" text-anchor="start" data-max-width="334">db-mcp-catalog</text>
+    <text x="88" y="344" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#c8d0e8" text-anchor="start" data-max-width="334">Objects + lineage</text>
+    <rect x="611" y="206" width="378" height="158" rx="21" fill="#1b2038" stroke="#5b6389" stroke-width="2"/>
+    <path d="M634 209h64" fill="none" stroke="#b1b7ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="633" y="262" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="43" font-weight="720" fill="#f5f5fa" text-anchor="start" data-max-width="334">MCP tools</text>
+    <text x="633" y="307" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#b1b7ff" text-anchor="start" data-max-width="334">db-mcp-tools</text>
+    <text x="633" y="344" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#c8d0e8" text-anchor="start" data-max-width="334">Lineage and SQL</text>
+    <rect x="1156" y="206" width="378" height="158" rx="21" fill="#1b2038" stroke="#5b6389" stroke-width="2"/>
+    <path d="M1179 209h64" fill="none" stroke="#ffb38a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1178" y="262" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="43" font-weight="720" fill="#f5f5fa" text-anchor="start" data-max-width="334">SQL + policy</text>
+    <text x="1178" y="307" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#ffb38a" text-anchor="start" data-max-width="334">db-mcp-sql</text>
+    <text x="1178" y="344" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#c8d0e8" text-anchor="start" data-max-width="334">db-mcp-policy</text>
+    <rect x="1156" y="464" width="378" height="158" rx="21" fill="#1b2038" stroke="#5b6389" stroke-width="2"/>
+    <path d="M1179 467h64" fill="none" stroke="#b1b7ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1178" y="520" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="43" font-weight="720" fill="#f5f5fa" text-anchor="start" data-max-width="334">Executor</text>
+    <text x="1178" y="565" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#b1b7ff" text-anchor="start" data-max-width="334">db-mcp-executor</text>
+    <text x="1178" y="602" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#c8d0e8" text-anchor="start" data-max-width="334">Bounds + routing</text>
+    <rect x="611" y="464" width="378" height="158" rx="21" fill="#1b2038" stroke="#5b6389" stroke-width="2"/>
+    <path d="M634 467h64" fill="none" stroke="#8deac4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="633" y="520" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="43" font-weight="720" fill="#f5f5fa" text-anchor="start" data-max-width="334">Live engines</text>
+    <text x="633" y="565" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#8deac4" text-anchor="start" data-max-width="334">SQLite / MySQL</text>
+    <text x="633" y="602" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#c8d0e8" text-anchor="start" data-max-width="334">SQL Server</text>
+    <rect x="611" y="722" width="378" height="158" rx="21" fill="#1b2038" stroke="#5b6389" stroke-width="2"/>
+    <path d="M634 725h64" fill="none" stroke="#b1b7ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="633" y="778" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="43" font-weight="720" fill="#f5f5fa" text-anchor="start" data-max-width="334">Simulation</text>
+    <text x="633" y="823" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#b1b7ff" text-anchor="start" data-max-width="334">PostgreSQL</text>
+    <text x="633" y="860" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#c8d0e8" text-anchor="start" data-max-width="334">MySQL by config</text>
+    <rect x="66" y="464" width="378" height="158" rx="21" fill="#1b2038" stroke="#5b6389" stroke-width="2"/>
+    <path d="M89 467h64" fill="none" stroke="#8deac4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="88" y="520" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="34" font-weight="720" fill="#f5f5fa" text-anchor="start" data-max-width="334">Rows and status</text>
+    <text x="88" y="565" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#8deac4" text-anchor="start" data-max-width="334">Bounded result</text>
+    <text x="88" y="602" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#c8d0e8" text-anchor="start" data-max-width="334">Engine indicated</text>
+    <rect x="1156" y="722" width="378" height="158" rx="21" fill="#1b2038" stroke="#5b6389" stroke-width="2"/>
+    <path d="M1179 725h64" fill="none" stroke="#ffb38a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1178" y="778" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="43" font-weight="720" fill="#f5f5fa" text-anchor="start" data-max-width="334">Audit record</text>
+    <text x="1178" y="823" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#ffb38a" text-anchor="start" data-max-width="334">db-mcp-audit</text>
+    <text x="1178" y="860" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="560" fill="#c8d0e8" text-anchor="start" data-max-width="334">Action outcome</text>
+    <path d="M451 297H603" fill="none" stroke="#b1b7ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#lav)"/>
+    <text x="527.0" y="279" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="33" font-weight="660" fill="#b1b7ff" text-anchor="middle" data-max-width="164">exposes</text>
+    <path d="M996 297H1148" fill="none" stroke="#ffb38a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#coral)"/>
+    <text x="1072.0" y="279" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="33" font-weight="660" fill="#ffb38a" text-anchor="middle" data-max-width="164">checks</text>
+    <path d="M1231 370V456" fill="none" stroke="#ffb38a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#coral)"/>
+    <text x="1255" y="422.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="33" font-weight="660" fill="#ffb38a" text-anchor="start" data-max-width="320">authorize SQL</text>
+    <path d="M1149 555H997" fill="none" stroke="#8deac4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mint)"/>
+    <text x="1073.0" y="537" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="33" font-weight="660" fill="#8deac4" text-anchor="middle" data-max-width="164">live</text>
+    <path d="M1190 628V671.0H955V714" fill="none" stroke="#b1b7ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#lav)"/>
+    <text x="1072.5" y="658.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="33" font-weight="660" fill="#b1b7ff" text-anchor="middle" data-max-width="375">simulated</text>
+    <path d="M604 555H452" fill="none" stroke="#8deac4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mint)"/>
+    <text x="528.0" y="537" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="33" font-weight="660" fill="#8deac4" text-anchor="middle" data-max-width="164">returns</text>
+    <path d="M645 716V673.0H410V630" fill="none" stroke="#b1b7ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#lav)"/>
+    <text x="527.5" y="660.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="33" font-weight="660" fill="#b1b7ff" text-anchor="middle" data-max-width="375">warns</text>
+    <path d="M1231 628V714" fill="none" stroke="#ffb38a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#coral)"/>
+    <text x="1255" y="680.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="33" font-weight="660" fill="#ffb38a" text-anchor="start" data-max-width="320">record outcome</text>
+    <path d="M68 925h36" fill="none" stroke="#8deac4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="125" y="936" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="37" font-weight="650" fill="#c8d0e8" text-anchor="start" data-max-width="1387">Schema tools expose lineage. Execution routes identify the engine mode.</text>
+  </g>
+</svg>
